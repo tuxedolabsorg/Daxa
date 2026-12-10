@@ -346,6 +346,7 @@ namespace daxa
         ret.total_aliased_tlas_device_memory_use = query.total_aliased_tlas_device_memory_use;
         ret.total_aliased_blas_device_memory_use = query.total_aliased_blas_device_memory_use;
         ret.total_memory_block_device_memory_use = query.total_memory_block_device_memory_use;
+        ret.total_unused_device_local_block_memory = query.total_unused_device_local_block_memory;
 
         ret.buffer_list.resize(query.buffer_count);
         ret.image_list.resize(query.image_count);

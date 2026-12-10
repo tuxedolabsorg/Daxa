@@ -488,6 +488,7 @@ typedef struct
     daxa_u64 total_aliased_tlas_device_memory_use;
     daxa_u64 total_aliased_blas_device_memory_use;
     daxa_u64 total_memory_block_device_memory_use;
+    daxa_u64 total_unused_device_local_block_memory;
     daxa_u32 buffer_count;
     daxa_u32 image_count;
     daxa_u32 tlas_count;

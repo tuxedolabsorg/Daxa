@@ -782,6 +782,19 @@ auto daxa_dvc_device_memory_report(daxa_Device self, daxa_DeviceMemoryReport * r
         report->total_image_device_memory_use +
         report->total_memory_block_device_memory_use;
 
+    VkPhysicalDeviceMemoryProperties const * memory_properties = {};
+    vmaGetMemoryProperties(self->vma_allocator, &memory_properties);
+    VmaBudget budgets[VK_MAX_MEMORY_HEAPS] = {};
+    vmaGetHeapBudgets(self->vma_allocator, budgets);
+    report->total_unused_device_local_block_memory = {};
+    for (u32 heap = 0; heap < memory_properties->memoryHeapCount; ++heap)
+    {
+        if ((memory_properties->memoryHeaps[heap].flags & VK_MEMORY_HEAP_DEVICE_LOCAL_BIT) != 0)
+        {
+            report->total_unused_device_local_block_memory += budgets[heap].statistics.blockBytes - budgets[heap].statistics.allocationBytes;
+        }
+    }
+
     return DAXA_RESULT_SUCCESS;
 }
 

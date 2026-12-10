@@ -500,6 +500,7 @@ namespace daxa
         u64 total_aliased_tlas_device_memory_use = {};
         u64 total_aliased_blas_device_memory_use = {};
         u64 total_memory_block_device_memory_use = {};
+        u64 total_unused_device_local_block_memory = {};
         u32 buffer_count = {};
         u32 image_count = {};
         u32 tlas_count = {};
@@ -520,6 +521,7 @@ namespace daxa
         u64 total_aliased_tlas_device_memory_use = {};
         u64 total_aliased_blas_device_memory_use = {};
         u64 total_memory_block_device_memory_use = {};
+        u64 total_unused_device_local_block_memory = {};
         std::vector<BufferIdDeviceMemorySizePair> buffer_list = {};
         std::vector<ImageIdDeviceMemorySizePair> image_list = {};
         std::vector<TlasIdDeviceMemorySizePair> tlas_list = {};
